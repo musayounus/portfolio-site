@@ -1,0 +1,146 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.head h2,
+.head p {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.head strong {
+  display: inline-block;
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.tiles span {
+  display: grid;
+  place-items: center;
+  height: clamp(3.5rem, 11vh, 6.5rem);
+  border: 1.5px solid transparent;
+  line-height: 1;
+}
+
+.tiles .waiting {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.tiles .sold,
+.tiles .oversold {
+  background: #fff;
+  color: var(--cobalt);
+  font-size: clamp(1.75rem, 4.4vw, 4rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.tiles .oversold {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.tiles .refused {
+  border-color: rgb(255 255 255 / 0.45);
+  color: var(--haze);
+  font-size: 0.8125rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.controls button {
+  padding: 0.85rem 1.4rem;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: var(--haze);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  position: relative;
+  width: 3.25rem;
+  height: 1.75rem;
+  margin: 0;
+  appearance: none;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+.switch input::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 1.25rem;
+  background: #fff;
+  transition: translate 0.15s;
+}
+
+.switch input:checked {
+  background: #fff;
+}
+
+.switch input:checked::before {
+  translate: 1.3rem 0;
+  background: var(--cobalt);
+}
+
+.result {
+  flex: 1 1 20rem;
+  min-height: 3.1em;
+  align-content: center;
+}
+
+.note {
+  margin-top: 0.5rem;
+  color: var(--haze);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 47rem) {
+  .tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tiles span {
+    height: clamp(2.5rem, 7vh, 3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch input::before {
+    transition: none;
+  }
+}
