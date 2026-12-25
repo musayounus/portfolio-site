@@ -1,0 +1,39 @@
+.contact {
+  padding: clamp(4rem, 10vw, 8rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.contact h2 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: clamp(1.3rem, 5.6vw, 5.25rem);
+  font-stretch: 118%;
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+.email:hover {
+  text-decoration-thickness: 0.1em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
