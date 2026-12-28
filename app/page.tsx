@@ -91,9 +91,7 @@ export default function Home() {
             <button type="button" data-rush>
               Everyone, click here
             </button>
-            <Link href="/work" data-clear>
-              See the work
-            </Link>
+            <a href="#work" data-clear>See the work</a>
             <a href={CV} data-clear>Read my CV</a>
           </div>
           <p className={styles.hint} data-clear>
