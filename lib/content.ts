@@ -113,7 +113,7 @@ export const moreProjects = [
 export const experience = [
   {
     role: "Full-Stack Intern",
-    company: "NHeroes",
+    company: "NHeroes, Jeddah",
     dates: "Dec 2026 to now",
     text: "Training with the team behind a business management system built on Frappe and ERPNext, with a focus on finance.",
   },
