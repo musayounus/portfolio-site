@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { projects, type ProjectSlug } from "@/lib/content";
 import { Contact } from "./Contact";
 import { Shots } from "./Shots";
@@ -22,40 +22,47 @@ export function ProjectPage({
   source: ReactNode;
   children: ReactNode;
 }) {
-  const { name, title, summary, stack, status } = projects[slug];
+  const { name, title, summary, stack, status, world } = projects[slug];
   const next = slugs[(slugs.indexOf(slug) + 1) % slugs.length];
   return (
     <>
-      <div className={styles.header}>
-        <SiteHeader />
-      </div>
-      <main className={styles.main}>
-        <div className={styles.intro}>
-          <p className={styles.name}>{name}</p>
-          <h1>{title}</h1>
-          <p className={styles.summary}>{summary}</p>
-          <dl className={styles.facts}>
-            <div>
-              <dt>Built with</dt>
-              <dd>{stack}</dd>
-            </div>
-            <div>
-              <dt>Code</dt>
-              <dd>{source}</dd>
-            </div>
-            {status && (
+      <main style={{ "--accent": world } as CSSProperties}>
+        <div className={styles.hero}>
+          <div className={styles.header}>
+            <SiteHeader />
+          </div>
+          <div className={styles.intro}>
+            <p className={styles.name}>{name}</p>
+            <h1>{title}</h1>
+            <p className={styles.summary}>{summary}</p>
+            <dl className={styles.facts}>
               <div>
-                <dt>Status</dt>
-                <dd>{status}</dd>
+                <dt>Built with</dt>
+                <dd>{stack}</dd>
               </div>
-            )}
-          </dl>
+              <div>
+                <dt>Code</dt>
+                <dd>{source}</dd>
+              </div>
+              {status && (
+                <div>
+                  <dt>Status</dt>
+                  <dd>{status}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+          <Shots slug={slug} eager />
         </div>
-        <Shots slug={slug} eager />
         <div className={styles.story}>{children}</div>
-        <p className={styles.next}>
-          Next project: <Link href={`/work/${next}`}>{projects[next].name}</Link>
-        </p>
+        <Link
+          className={styles.next}
+          href={`/work/${next}`}
+          style={{ background: projects[next].world }}
+        >
+          <span>Next project: {projects[next].name}</span>
+          <strong>{projects[next].title}</strong>
+        </Link>
       </main>
       <Contact />
     </>

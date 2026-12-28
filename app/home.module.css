@@ -1,145 +1,204 @@
+.header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 0.6rem var(--gutter);
+  background: var(--world);
+  transition: background-color 0.7s ease;
+}
+
 .opening {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  justify-items: start;
+  min-height: calc(100svh - 3.75rem);
+  padding: clamp(1.5rem, 6vh, 4.5rem) var(--gutter) 0;
+}
+
+.opening h1 {
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 7.4vw, 8.5rem);
+  font-stretch: 122%;
+  font-weight: 790;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.opening > p {
+  max-width: 46rem;
+  text-wrap: balance;
+  margin-top: clamp(1rem, 2.5vh, 1.75rem);
+  font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
+}
+
+.actions {
   display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-  padding: 1rem var(--gutter) clamp(1.25rem, 3vh, 2.5rem);
-  background: var(--cobalt);
-  color: #fff;
-}
-
-.pitch {
-  margin-block: auto;
-  padding-block: clamp(1.75rem, 5vh, 4rem);
-}
-
-.pitch h1 {
-  max-width: 22ch;
-  font-size: clamp(2.2rem, 5.3vw, 5.5rem);
-  font-stretch: 120%;
-  font-weight: 760;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-.pitch p {
-  margin-top: 1.25rem;
-  color: var(--haze);
-  font-size: clamp(1.0625rem, 1.4vw, 1.3rem);
-}
-
-.work {
-  padding: clamp(4rem, 9vw, 8rem) var(--gutter) 0;
-}
-
-.work > h2,
-.split > h2 {
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
-  font-stretch: 118%;
-  font-weight: 740;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.project {
-  display: grid;
-  grid-template-columns: minmax(17rem, 5fr) 8fr;
-  gap: 2rem clamp(2rem, 5vw, 5rem);
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
   align-items: center;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(1.25rem, 3vh, 2rem);
 }
 
-.project + .project {
-  margin-top: clamp(4rem, 8vw, 7rem);
-}
-
-.words h3 {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--cobalt);
-}
-
-.title {
-  margin: 0.35rem 0 1rem;
-  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
-  font-stretch: 112%;
+.actions button {
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.actions button:active {
+  transform: scale(0.96);
+}
+
+.actions a {
+  padding-block: 0.6rem;
+  font-weight: 620;
+}
+
+.crowd {
+  justify-self: stretch;
+  min-height: 34vh;
+  margin-inline: calc(-1 * var(--gutter));
+}
+
+#work,
+.project {
+  scroll-margin-top: 0;
+}
+
+.play {
+  display: grid;
+  grid-template: "words art" auto "controls art" 1fr / minmax(20rem, 5fr) 7fr;
+  gap: clamp(1.5rem, 4vh, 2.75rem) clamp(2rem, 4vw, 5rem);
+  min-height: calc(100svh - 3.75rem);
+  padding: clamp(2.5rem, 8vh, 6rem) var(--gutter) clamp(2rem, 5vh, 4rem);
+}
+
+.words {
+  grid-area: words;
+}
+
+.name {
+  font-size: 1.125rem;
+  font-weight: 640;
+}
+
+.words h2 {
+  margin: 0.5rem 0 1.1rem;
+  font-size: clamp(2.1rem, 3.9vw, 4.5rem);
+  font-stretch: 120%;
+  font-weight: 780;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
-.stack {
-  margin-top: 0.75rem;
-  color: var(--slate);
-  font-size: 0.9375rem;
+.summary {
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.2rem);
 }
 
-.status {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
+.art {
+  display: grid;
+  grid-area: art;
+  place-items: center;
 }
 
-.words > a {
+.controls {
+  display: grid;
+  grid-area: controls;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.more a {
   display: inline-block;
-  margin-top: 1rem;
   padding-block: 0.5rem;
-  color: var(--cobalt);
-  font-weight: 650;
-}
-
-.split {
-  display: grid;
-  grid-template-columns: minmax(12rem, 4fr) 9fr;
-  gap: 2rem clamp(2rem, 5vw, 5rem);
-  margin-inline: var(--gutter);
-  padding-top: clamp(4.5rem, 9vw, 8rem);
-}
-
-.split:last-child {
-  padding-bottom: clamp(4.5rem, 9vw, 8rem);
-}
-
-.more {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 2.25rem clamp(2rem, 4vw, 4rem);
-}
-
-.more h3,
-.history h3 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 680;
-  line-height: 1.3;
 }
 
-.more h3 + p {
-  margin-top: 0.35rem;
+.more p {
+  max-width: 60ch;
+  font-size: 0.9375rem;
+}
+
+.paper {
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter) clamp(5rem, 10vw, 9rem);
+  background: #fff;
+  color: var(--ink);
+}
+
+.paper > section {
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+
+.paper > section > h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+  color: var(--cobalt);
+  font-size: clamp(2.4rem, 6.4vw, 7rem);
+  font-stretch: 122%;
+  font-weight: 790;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.small li,
+.history li {
+  display: grid;
+  gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.25rem, 2.4vw, 2.1rem);
+  border-top: 2px solid var(--ink);
+}
+
+.small li {
+  grid-template-columns: 6fr 5fr;
 }
 
 .history li {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  gap: 0.25rem 2rem;
+  grid-template-columns: 10rem 5fr 6fr;
 }
 
-.history li + li {
-  margin-top: 2.25rem;
+.small h3,
+.history h3 {
+  font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+  font-stretch: 114%;
+  font-weight: 720;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.company {
+  margin-top: 0.35rem;
+  font-weight: 560;
 }
 
 .dates {
+  padding-top: 0.35rem;
   color: var(--slate);
 }
 
 .detail {
-  max-width: 60ch;
-  margin-top: 0.5rem;
+  max-width: 52ch;
+}
+
+.tools {
+  margin-top: 0.4rem;
+  color: var(--slate);
+  font-size: 0.9375rem;
 }
 
 .about {
-  max-width: 62ch;
-  font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+  max-width: 46ch;
+  font-size: clamp(1.3rem, 2.3vw, 2.1rem);
+  font-weight: 480;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
 }
 
 .about p + p {
@@ -147,11 +206,16 @@
 }
 
 @media (max-width: 60rem) {
-  .project,
-  .split {
-    grid-template-columns: minmax(0, 1fr);
+  .play {
+    grid-template: "words" auto "art" auto "controls" auto / minmax(0, 1fr);
+    padding-top: 2.5rem;
   }
 
+  .art[data-art] {
+    aspect-ratio: 1.12;
+  }
+
+  .small li,
   .history li {
     grid-template-columns: minmax(0, 1fr);
   }

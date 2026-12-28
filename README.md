@@ -2,13 +2,24 @@
 
 The personal site of Musaa Mohammad Younus, a full-stack engineer in Jeddah.
 
-The opening screen runs a small simulation of a real problem from
-[SmartCart](https://github.com/musayounus/SmartCart): 20 shoppers trying to buy the
-last 8 items at once. With the row lock on, exactly 8 succeed. Switch it off and the
-shop oversells.
+990 dots run through the home page and turn into each project, and every project can
+be played with:
 
-The simulation is a pure function in [`lib/race.ts`](lib/race.ts), tested in
-[`lib/race.test.ts`](lib/race.test.ts). The component only plays back what it returns.
+- **[SmartCart](https://github.com/musayounus/SmartCart):** 990 shoppers go after 8
+  items. With the row lock on, exactly 8 succeed. Switch it off and the shop oversells.
+- **DrinkChime:** move the clock or drink some water, and see when the phone speaks up.
+- **Makhzan:** cut the signal, keep scanning rugs, and reconnect. The count stays right
+  even when scans arrive backwards or twice.
+- **Wordle League:** one dot for each of 990 recorded games.
+
+## How it's put together
+
+- [`lib/race.ts`](lib/race.ts), [`lib/pace.ts`](lib/pace.ts) and
+  [`lib/sync.ts`](lib/sync.ts) hold the rules behind the simulations. They're pure
+  functions with tests beside them.
+- [`lib/shapes.ts`](lib/shapes.ts) says where each dot wants to be.
+- [`components/Stage.tsx`](components/Stage.tsx) moves the dots on a single canvas. It
+  uses no animation library, and shows still pictures to visitors who ask for less motion.
 
 ## Run it
 

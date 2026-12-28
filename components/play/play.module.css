@@ -1,0 +1,267 @@
+.controls {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.count {
+  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  font-weight: 560;
+}
+
+.count strong {
+  display: inline-block;
+  min-width: 1.1ch;
+  margin-right: 0.08em;
+  font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+  font-stretch: 122%;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.count[data-over] strong {
+  color: var(--yellow);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+.row button,
+.phone button {
+  min-height: 3rem;
+  padding: 0 1.35rem;
+  border: 0;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.row button:active,
+.phone button:active,
+.keys button:active {
+  transform: scale(0.97);
+}
+
+.row button[aria-disabled="true"] {
+  background: rgb(255 255 255 / 0.2);
+  color: #fff;
+  cursor: default;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  width: 3.5rem;
+  height: 1.9rem;
+  margin: 0;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+.switch input::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 1.3rem;
+  border: 2px solid #fff;
+  transition: transform 0.18s ease;
+}
+
+.switch input:checked::before {
+  background: #fff;
+  transform: translateX(1.5rem);
+}
+
+.says {
+  max-width: 34ch;
+  min-height: 3.1em;
+  font-size: 1.125rem;
+  font-weight: 560;
+  line-height: 1.4;
+}
+
+.note {
+  font-size: 0.9375rem;
+}
+
+.ask {
+  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  font-weight: 560;
+}
+
+.keys {
+  display: flex;
+  width: 100%;
+  gap: 5px;
+}
+
+.keys button {
+  flex: 0 1 3rem;
+  min-width: 2.5rem;
+  height: 3.4rem;
+  padding: 0;
+  border: 2px solid #8d92a3;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 760;
+  cursor: pointer;
+}
+
+.keys button:hover {
+  border-color: #fff;
+}
+
+.keys button[aria-pressed="true"] {
+  border-color: #6ad680;
+  background: #6ad680;
+  color: #10240f;
+}
+
+.day {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  width: min(17rem, 70vw);
+  height: min(33rem, 62svh);
+  min-height: 25rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+  border: 3px solid rgb(255 255 255 / 0.85);
+  border-radius: 2.25rem;
+  background: linear-gradient(to top, #0a4a78 var(--fill), #021c30 0);
+  text-align: center;
+}
+
+.clock {
+  font-size: 2.3rem;
+  font-stretch: 112%;
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #062a44;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: left;
+  animation: drop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.notice strong {
+  display: block;
+}
+
+.ringing {
+  margin-block: auto;
+  font-size: 2.6rem;
+  font-stretch: 120%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.today {
+  margin-top: auto;
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+}
+
+.ml {
+  font-size: 2rem;
+  font-weight: 760;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml small {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.phone button {
+  border-radius: 1.5rem;
+}
+
+.phone[data-mood="alarm"] {
+  background: #5e100c;
+  animation: buzz 0.5s linear infinite;
+}
+
+.phone[data-mood="alarm"] .today {
+  margin-top: 0;
+}
+
+.slider {
+  display: grid;
+  gap: 0.35rem;
+  width: min(26rem, 100%);
+  text-align: center;
+}
+
+.slider label {
+  font-weight: 620;
+}
+
+.slider input {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: #fff;
+  cursor: pointer;
+}
+
+.slider .says {
+  justify-self: center;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+@keyframes buzz {
+  25% {
+    transform: translateX(-2px) rotate(-0.4deg);
+  }
+  75% {
+    transform: translateX(2px) rotate(0.4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice,
+  .phone[data-mood="alarm"] {
+    animation: none;
+  }
+}
