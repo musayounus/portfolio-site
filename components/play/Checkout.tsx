@@ -56,6 +56,8 @@ export function Checkout() {
 
   // Runs once when it comes into view, so nobody has to find the button.
   useEffect(() => {
+    stage.race = null;
+    stage.locked = true;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const seen = new IntersectionObserver(
       ([entry]) => {

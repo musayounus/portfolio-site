@@ -169,7 +169,9 @@ export function Stage({ children }: { children: ReactNode }) {
       const rects = scenes.map(({ el }) => el.getBoundingClientRect());
       let active = 0;
       rects.forEach((rect, i) => {
-        if (rect.top < height * 0.55) active = i;
+        // White sections cover the dots, so they only take over once they fill the screen.
+        const line = scenes[i].name === "paper" ? 70 : height * 0.55;
+        if (rect.top < line) active = i;
       });
       const { name, art, text } = scenes[active];
       const rect = rects[active];
@@ -189,7 +191,7 @@ export function Stage({ children }: { children: ReactNode }) {
       ctx.clearRect(0, 0, width, height);
       const moved = scrollY - scrolled;
       scrolled = scrollY;
-      if (rect.bottom < -80 && active !== scenes.length - 1) return;
+      if (name === "paper" || (rect.bottom < -80 && active !== scenes.length - 1)) return;
 
       const t = calm.matches ? 0 : now / 1000;
       const area = art.getBoundingClientRect();
@@ -292,7 +294,7 @@ export function Stage({ children }: { children: ReactNode }) {
       const until = performance.now() + 2200;
       crush =
         width > 900
-          ? { el: null, x: width * 0.86, y: Math.max(innerHeight * 0.38, 300), until }
+          ? { el: null, x: width * 0.88, y: Math.max(innerHeight * 0.38, 300), until }
           : { el: null, x: width / 2, y: innerHeight * 0.8, until };
     }, 1300);
 

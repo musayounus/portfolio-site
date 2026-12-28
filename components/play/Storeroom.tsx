@@ -19,6 +19,14 @@ export function Storeroom() {
 
   const onPhone = new Set(outbox).size;
 
+  // The dots follow this state, so coming back to the page starts them afresh too.
+  useEffect(() => {
+    stage.online = online;
+    stage.rugs.forEach((_, rug) => {
+      stage.rugs[rug] = counted.includes(rug) ? "counted" : rug < scanned ? "phone" : "rolled";
+    });
+  }, [online, scanned, counted]);
+
   // Deliver one waiting scan at a time while there's a signal.
   useEffect(() => {
     if (!online || outbox.length === 0) return;
@@ -26,7 +34,6 @@ export function Storeroom() {
       const [scan, ...rest] = outbox;
       const receipt = receive(counted, scan);
       if (receipt.repeat) repeats.current++;
-      stage.rugs[scan] = "counted";
       setCounted(receipt.counted);
       setOutbox(rest);
       if (receipt.repeat) setSays("One scan arrived twice. The server knew its ID and counted it once.");
@@ -42,14 +49,12 @@ export function Storeroom() {
 
   function scan() {
     if (scanned === TOTAL) return;
-    stage.rugs[scanned] = "phone";
     setOutbox([...outbox, scanned]);
     setScanned(scanned + 1);
     if (!online) setSays("No signal, so the scan is saved on the phone. Keep going.");
   }
 
   function setSignal(on: boolean) {
-    stage.online = on;
     setOnline(on);
     if (!on) setSays("The signal is gone. Scan some more rugs anyway.");
     else if (outbox.length > 0) {
@@ -61,7 +66,6 @@ export function Storeroom() {
 
   function restart() {
     repeats.current = 0;
-    stage.rugs.forEach((_, rug) => (stage.rugs[rug] = rug < 4 ? "counted" : "rolled"));
     setScanned(COUNTED_BEFORE.length);
     setCounted(COUNTED_BEFORE);
     setOutbox([]);

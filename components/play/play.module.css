@@ -13,9 +13,9 @@
   display: inline-block;
   min-width: 1.1ch;
   margin-right: 0.08em;
-  font-size: clamp(3.5rem, 6.5vw, 6.5rem);
-  font-stretch: 122%;
-  font-weight: 800;
+  font-size: clamp(3rem, 4.8vw, 4.75rem);
+  font-stretch: 114%;
+  font-weight: 750;
   line-height: 0.85;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
@@ -98,7 +98,7 @@
 }
 
 .note {
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .ask {
@@ -114,7 +114,7 @@
 
 .keys button {
   flex: 0 1 3rem;
-  min-width: 2.5rem;
+  min-width: 0;
   height: 3.4rem;
   padding: 0;
   border: 2px solid #8d92a3;
@@ -138,6 +138,10 @@
 
 .day {
   display: grid;
+  /* A fixed width, so the slider can't resize under the visitor's finger when the message changes. */
+  grid-template-columns: minmax(0, 26rem);
+  justify-content: center;
+  width: 100%;
   gap: 1.5rem;
   justify-items: center;
 }
@@ -223,7 +227,7 @@
 .slider {
   display: grid;
   gap: 0.35rem;
-  width: min(26rem, 100%);
+  width: 100%;
   text-align: center;
 }
 
