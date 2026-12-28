@@ -91,9 +91,14 @@ export default function Home() {
             <button type="button" data-rush>
               Everyone, click here
             </button>
-            <a href="#work" data-clear>See the work</a>
+            <Link href="/work" data-clear>
+              See the work
+            </Link>
             <a href={CV} data-clear>Read my CV</a>
           </div>
+          <p className={styles.hint} data-clear>
+            Scroll to play with each project
+          </p>
           <div className={styles.crowd} data-art />
         </section>
 
@@ -104,8 +109,8 @@ export default function Home() {
           <Project slug="wordle-bot" scene="guesses" controls={<Guesses />} />
         </div>
 
-        <div className={styles.paper}>
-          <section aria-labelledby="more-title">
+        <div className={styles.paper} data-scene="paper">
+          <section id="smaller" aria-labelledby="more-title">
             <h2 id="more-title">Smaller projects</h2>
             <ul className={styles.small}>
               {moreProjects.map(({ name, text, stack: tools, href }) => (
