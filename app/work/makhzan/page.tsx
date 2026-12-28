@@ -54,6 +54,23 @@ export default function Makhzan() {
         piece.
       </p>
 
+      <h2>What it does today</h2>
+      <ul>
+        <li>
+          Reads barcodes, QR codes and printed labels, with typing as a fallback. Work that
+          hasn&apos;t been sent yet stays encrypted on the phone.
+        </li>
+        <li>
+          Records sales, returns, deliveries and transfers between branches, with a signed check
+          every day.
+        </li>
+        <li>
+          Gives admins, managers and employees different permissions. Admins and managers also need
+          an authenticator app to sign in.
+        </li>
+        <li>Makes printable stickers, keeps rug photos, and exports to Excel and CSV.</li>
+      </ul>
+
       <h2>Two languages, one screen</h2>
       <p>
         The app and the dashboard work in English and Arabic, and the whole layout flips with the
@@ -73,7 +90,7 @@ export default function Makhzan() {
           way and clash with a second phone. The count still comes out right.
         </li>
         <li>
-          More than 100 automated tests cover the shared rules, the phone app and the database.
+          More than 120 automated tests cover the shared rules, the phone app and the database.
         </li>
         <li>After the opening count is locked, adding or removing a rug takes two people.</li>
       </ul>

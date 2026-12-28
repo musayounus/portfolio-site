@@ -54,12 +54,12 @@ export const projects = {
       "A phone app scans each rug and keeps working offline. A web dashboard shows what is owned, sold and waiting for review, in English and Arabic.",
     stack: "React Native, Expo, React, TypeScript, PostgreSQL, Supabase, SQLite",
     status: "In development, shown with made-up data",
-    world: "#3d0f1c",
+    world: "#862239",
     phones: false,
     images: [
       {
         src: makhzanHome,
-        alt: "Makhzan's dashboard, showing 113 rugs ready to sell and the day's movements",
+        alt: "Makhzan's home screen: 113 rugs ready to sell, a chart of the week, and what was sold, moved, received and returned today",
       },
     ],
   },

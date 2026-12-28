@@ -144,8 +144,8 @@ const ROLLS = [1, 2, 3, 4].flatMap((count, row) =>
 );
 const GOLD: Color = [236, 196, 124];
 const CREAM: Color = [248, 234, 210];
-const CRIMSON: Color = [196, 42, 66];
-const NIGHT: Color = [64, 84, 140];
+const CRIMSON: Color = [232, 72, 88];
+const NIGHT: Color = [34, 46, 98];
 
 function weave(col: number, row: number): Color {
   const u = Math.abs(col - 10.5);
