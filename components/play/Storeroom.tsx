@@ -43,6 +43,7 @@ export function Storeroom() {
             ? `They arrived backwards, and one came twice. The count is still right: ${receipt.counted.length}.`
             : `Scanned, sent and counted. That's ${receipt.counted.length} of ${TOTAL}.`,
         );
+      if (rest.length === 0) repeats.current = 0;
     }, SEND_MS);
     return () => clearTimeout(timer);
   }, [online, outbox, counted]);

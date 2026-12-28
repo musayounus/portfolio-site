@@ -21,6 +21,9 @@ import { GAMES, DOTS, stage } from "@/lib/stage";
 import styles from "./Stage.module.css";
 
 const STEP_MS = 1000 / 60;
+/** Idle movement winds down this long after the last touch, so nothing moves for more than five seconds unasked. */
+const REST_AFTER_MS = 3500;
+const ACTIVITY = ["pointermove", "pointerdown", "keydown", "scroll"];
 const SHAPES: Record<string, Shape> = { crowd, contact: crowd, checkout, storeroom, guesses };
 
 /**
@@ -61,6 +64,8 @@ export function Stage({ children }: { children: ReactNode }) {
     let last = 0;
     let pending = 0;
     let frame = 0;
+    let pace = 1;
+    let lastActive = performance.now();
     const pointer = { x: -9999, y: -9999 };
     let crush: { el: HTMLElement | null; x: number; y: number; until: number } | null = null;
 
@@ -165,6 +170,9 @@ export function Stage({ children }: { children: ReactNode }) {
       if (pending < STEP_MS - 1) return;
       const steps = Math.max(1, Math.round(pending / STEP_MS));
       pending = 0;
+      pace += (Number(now - lastActive < REST_AFTER_MS) - pace) * 0.06;
+      if (pace > 0.01) stage.time += (pace * steps * STEP_MS) / 1000;
+      if (calm.matches) stage.water.splashAt = -Infinity;
 
       const rects = scenes.map(({ el }) => el.getBoundingClientRect());
       let active = 0;
@@ -193,7 +201,7 @@ export function Stage({ children }: { children: ReactNode }) {
       scrolled = scrollY;
       if (name === "paper" || (rect.bottom < -80 && active !== scenes.length - 1)) return;
 
-      const t = calm.matches ? 0 : now / 1000;
+      const t = calm.matches ? 0 : stage.time;
       const area = art.getBoundingClientRect();
       const box: Box = { x: area.left, y: area.top, w: area.width, h: area.height };
       const shape = SHAPES[name];
@@ -280,6 +288,10 @@ export function Stage({ children }: { children: ReactNode }) {
       pointer.y = event.clientY;
     }
 
+    function onActive() {
+      lastActive = performance.now();
+    }
+
     resize();
     const watcher = new ResizeObserver(resize);
     watcher.observe(canvas);
@@ -287,6 +299,7 @@ export function Stage({ children }: { children: ReactNode }) {
     root.addEventListener("pointerover", onNotice);
     root.addEventListener("focusin", onNotice);
     addEventListener("pointermove", onMove, { passive: true });
+    for (const type of ACTIVITY) addEventListener(type, onActive, { passive: true });
 
     // Show the idea once, for visitors who never click.
     const demo = window.setTimeout(() => {
@@ -310,6 +323,7 @@ export function Stage({ children }: { children: ReactNode }) {
       root.removeEventListener("pointerover", onNotice);
       root.removeEventListener("focusin", onNotice);
       removeEventListener("pointermove", onMove);
+      for (const type of ACTIVITY) removeEventListener(type, onActive);
     };
   }, []);
 

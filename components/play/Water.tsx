@@ -27,7 +27,7 @@ export function Water() {
   }, [ml, mood]);
 
   function drink() {
-    stage.water.splashAt = performance.now() / 1000;
+    stage.water.splashAt = stage.time;
     setMl((now) => Math.min(GOAL_ML, now + 250));
   }
 

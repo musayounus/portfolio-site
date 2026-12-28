@@ -27,8 +27,10 @@ export function Checkout() {
   const [asked, setAsked] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
+  const autoplay = useRef<IntersectionObserver>(null);
 
   function play(withLock: boolean) {
+    autoplay.current?.disconnect();
     clearInterval(timer.current);
     const race = runRace({ shoppers: DOTS, stock: STOCK, locked: withLock });
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -67,6 +69,7 @@ export function Checkout() {
       },
       { threshold: 0.6 },
     );
+    autoplay.current = seen;
     seen.observe(rootRef.current!);
     return () => {
       seen.disconnect();

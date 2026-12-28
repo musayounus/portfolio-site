@@ -217,7 +217,7 @@
 
 .phone[data-mood="alarm"] {
   background: #5e100c;
-  animation: buzz 0.5s linear infinite;
+  animation: buzz 0.5s linear 8;
 }
 
 .phone[data-mood="alarm"] .today {

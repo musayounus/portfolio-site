@@ -12,6 +12,8 @@ export type RugPlace = "rolled" | "phone" | "counted";
  * so they read this directly instead of going through React.
  */
 export const stage = {
+  /** Seconds of movement so far. It stands still when the page is idle. */
+  time: 0,
   race: null as null | {
     startedAt: number;
     /** When each shopper's checkout finishes, in ms after the start. */
