@@ -45,3 +45,12 @@ test("every shopper gets one outcome, in time order", () => {
     assert.deepEqual(outcomes, outcomes.toSorted((a, b) => a.at - b.at));
   }
 });
+
+test("the lock still holds with a crowd of 990", () => {
+  for (const seed of SEEDS.slice(0, 50)) {
+    const safe = runRace({ shoppers: 990, stock: 8, locked: true, random: seeded(seed) });
+    assert.equal(safe.sold, 8, `seed ${seed}`);
+    const unsafe = runRace({ shoppers: 990, stock: 8, locked: false, random: seeded(seed) });
+    assert.ok(unsafe.sold > 100, `seed ${seed} sold ${unsafe.sold}`);
+  }
+});
