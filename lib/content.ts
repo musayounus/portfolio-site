@@ -54,7 +54,7 @@ export const projects = {
       "A phone app scans each rug and keeps working offline. A web dashboard shows what is owned, sold and waiting for review, in English and Arabic.",
     stack: "React Native, Expo, React, TypeScript, PostgreSQL, Supabase, SQLite",
     status: "In development, shown with made-up data",
-    world: "#862239",
+    world: "#721c30",
     phones: false,
     images: [
       {
