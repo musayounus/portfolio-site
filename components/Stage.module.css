@@ -1,0 +1,41 @@
+.stage {
+  --world: var(--cobalt);
+  position: relative;
+  background: var(--world);
+  color: #fff;
+  transition: background-color 0.7s ease;
+}
+
+.stage[data-world="checkout"] {
+  --world: #0b3d2e;
+}
+
+.stage[data-world="water"] {
+  --world: #04304f;
+}
+
+/* The alarm turns the whole room red. */
+.stage[data-world="water"]:has([data-mood="alarm"]) {
+  --world: #8c1d18;
+}
+
+.stage[data-world="storeroom"] {
+  --world: #721c30;
+}
+
+.stage[data-world="guesses"] {
+  --world: #17181c;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.stage > main,
+.stage > footer {
+  position: relative;
+}

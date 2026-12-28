@@ -9,7 +9,7 @@ export function SiteHeader() {
         {NAME}
       </Link>
       <nav className={styles.nav} aria-label="Main">
-        <Link href="/#work">Work</Link>
+        <Link href="/work">Work</Link>
         <Link href="/#about">About</Link>
         <a href={CV}>CV</a>
       </nav>

@@ -20,10 +20,10 @@ export const projects = {
     name: "SmartCart",
     title: "Grocery checkout that can't sell the same item twice",
     summary:
-      "An online grocery shop built for the moment when twenty people want the last eight items. The database decides who gets one, and everyone else gets a clear no.",
+      "An online grocery shop built for the moment when a whole crowd wants the last eight items. The database decides who gets one, and everyone else gets a clear no.",
     stack: "React, TypeScript, FastAPI, PostgreSQL, Redis, Terraform, AWS",
     status: null,
-    panel: "#e9efe6",
+    world: "#0b3d2e",
     phones: false,
     images: [
       {
@@ -39,7 +39,7 @@ export const projects = {
       "A phone app that works out how much you should have had by now and only speaks up when you fall behind. On Android, a reminder you ignore becomes a real alarm.",
     stack: "React Native, Expo, TypeScript, Kotlin, SQLite",
     status: null,
-    panel: "#cfe8f7",
+    world: "#04304f",
     phones: true,
     images: [
       { src: drinkchimeHome, alt: "DrinkChime's Today screen, showing 1,500 of 2,200 ml" },
@@ -54,12 +54,12 @@ export const projects = {
       "A phone app scans each rug and keeps working offline. A web dashboard shows what is owned, sold and waiting for review, in English and Arabic.",
     stack: "React Native, Expo, React, TypeScript, PostgreSQL, Supabase, SQLite",
     status: "In development, shown with made-up data",
-    panel: "#d9dde6",
+    world: "#721c30",
     phones: false,
     images: [
       {
         src: makhzanHome,
-        alt: "Makhzan's dashboard, showing 113 rugs ready to sell and the day's movements",
+        alt: "Makhzan's home screen: 113 rugs ready to sell, a chart of the week, and what was sold, moved, received and returned today",
       },
     ],
   },
@@ -70,7 +70,7 @@ export const projects = {
       "A bot that reads a group's daily Wordle results, keeps the standings, and hands out awards every quarter. It runs on AWS around the clock.",
     stack: "Python, discord.py, PostgreSQL, AWS",
     status: null,
-    panel: "#313338",
+    world: "#17181c",
     phones: false,
     images: [
       {
