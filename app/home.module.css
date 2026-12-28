@@ -1,3 +1,13 @@
+.missing {
+  padding-top: 0.6rem;
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.missing > header {
+  padding-inline: var(--gutter);
+}
+
 .header {
   position: sticky;
   z-index: 2;
@@ -8,6 +18,7 @@
 }
 
 .opening {
+  position: relative;
   display: grid;
   grid-template-rows: auto auto auto 1fr;
   justify-items: start;
@@ -16,16 +27,16 @@
 }
 
 .opening h1 {
-  max-width: 17ch;
-  font-size: clamp(2.5rem, 7.4vw, 8.5rem);
-  font-stretch: 122%;
-  font-weight: 790;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  max-width: 18ch;
+  font-size: clamp(2.15rem, 5.5vw, 6rem);
+  font-stretch: 114%;
+  font-weight: 740;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.opening > p {
+.opening > p:not(.hint) {
   max-width: 46rem;
   text-wrap: balance;
   margin-top: clamp(1rem, 2.5vh, 1.75rem);
@@ -60,6 +71,15 @@
   font-weight: 620;
 }
 
+.hint {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  font-weight: 620;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
 .crowd {
   justify-self: stretch;
   min-height: 34vh;
@@ -90,11 +110,11 @@
 
 .words h2 {
   margin: 0.5rem 0 1.1rem;
-  font-size: clamp(2.1rem, 3.9vw, 4.5rem);
-  font-stretch: 120%;
-  font-weight: 780;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.8rem, 2.9vw, 3.25rem);
+  font-stretch: 112%;
+  font-weight: 730;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -125,7 +145,7 @@
 
 .more p {
   max-width: 60ch;
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .paper {
@@ -141,11 +161,11 @@
 .paper > section > h2 {
   margin-bottom: clamp(1.5rem, 3vw, 3rem);
   color: var(--cobalt);
-  font-size: clamp(2.4rem, 6.4vw, 7rem);
-  font-stretch: 122%;
-  font-weight: 790;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.9rem, 3.8vw, 4rem);
+  font-stretch: 114%;
+  font-weight: 740;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .small li,
@@ -161,15 +181,15 @@
 }
 
 .history li {
-  grid-template-columns: 10rem 5fr 6fr;
+  grid-template-columns: 12rem 5fr 6fr;
 }
 
 .small h3,
 .history h3 {
-  font-size: clamp(1.4rem, 2.5vw, 2.4rem);
-  font-stretch: 114%;
-  font-weight: 720;
-  line-height: 1.08;
+  font-size: clamp(1.25rem, 1.75vw, 1.7rem);
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.025em;
 }
 
@@ -190,15 +210,13 @@
 .tools {
   margin-top: 0.4rem;
   color: var(--slate);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .about {
-  max-width: 46ch;
-  font-size: clamp(1.3rem, 2.3vw, 2.1rem);
-  font-weight: 480;
-  line-height: 1.35;
-  letter-spacing: -0.012em;
+  max-width: 60ch;
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  line-height: 1.55;
 }
 
 .about p + p {
